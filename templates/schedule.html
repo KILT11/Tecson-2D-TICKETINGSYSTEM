@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferry Schedules - SeaTicket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-bg"></div>
+
+        <div class="sched-wrapper">
+            <h1 class="sched-title">FERRY SCHEDULES</h1>
+
+            <div class="sched-table-wrap">
+                <table class="sched-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Route</th>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>MON - WED</td>
+                            <td>CEB - ILO</td>
+                            <td>08:00 AM</td>
+                            <td>11:00 AM</td>
+                            <td><span class="badge badge-ontime">On Time</span></td>
+                            <td><button class="btn-view" onclick="viewDetails(this)">view details</button></td>
+                        </tr>
+                        <tr>
+                            <td>TUE - THUR</td>
+                            <td>NegOcc - CSR</td>
+                            <td>13:00 PM</td>
+                            <td>16:00 PM</td>
+                            <td><span class="badge badge-ontime">On Time</span></td>
+                            <td><button class="btn-view" onclick="viewDetails(this)">view details</button></td>
+                        </tr>
+                        <tr>
+                            <td>TUE - THUR</td>
+                            <td>TAG – CEB</td>
+                            <td>06:00 AM</td>
+                            <td>08:00 AM</td>
+                            <td><span class="badge badge-delayed">Delayed</span></td>
+                            <td><button class="btn-view" onclick="viewDetails(this)">view details</button></td>
+                        </tr>
+                        <tr>
+                            <td>TUE - WED</td>
+                            <td>BCD – ILO</td>
+                            <td>08:50 AM</td>
+                            <td>09:50 AM</td>
+                            <td><span class="badge badge-boarding">Boarding</span></td>
+                            <td><button class="btn-view" onclick="viewDetails(this)">view details</button></td>
+                        </tr>
+                        <tr>
+                            <td>MON - WED</td>
+                            <td>TAG – CEB</td>
+                            <td>09:00 AM</td>
+                            <td>11:00 AM</td>
+                            <td><span class="badge badge-ontime">On Time</span></td>
+                            <td><button class="btn-view" onclick="viewDetails(this)">view details</button></td>
+                        </tr>
+                        <tr>
+                            <td>SUN - MON</td>
+                            <td>TAG – CEB</td>
+                            <td>10:00 AM</td>
+                            <td>11:30 AM</td>
+                            <td><span class="badge badge-ontime">On Time</span></td>
+                            <td><button class="btn-view" onclick="viewDetails(this)">view details</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sched-footer">
+                <a href="{{ url_for('home') }}" class="btn-back-sched">Back</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+        <div class="modal-box">
+            <h3 class="modal-title">Route Details</h3>
+            <div class="modal-body" id="modal-body"></div>
+            <button class="btn-view" onclick="document.getElementById('modal').style.display='none'">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const details = {
+            'CEB - ILO':    { ship: 'SuperCat', company: 'SuperCat (Chelsea)', fare: '₱850', seats: 120 },
+            'NegOcc - CSR': { ship: 'MV Cokaliong', company: 'Cokaliong Shipping', fare: '₱620', seats: 80 },
+            'TAG – CEB':    { ship: 'MV Starlite', company: 'Starlite Ferries', fare: '₱450', seats: 200 },
+            'BCD – ILO':    { ship: 'MV Trans-Asia', company: 'Trans-Asia Shipping', fare: '₱390', seats: 150 },
+        };
+
+        function viewDetails(btn) {
+            const row = btn.closest('tr');
+            const cells = row.querySelectorAll('td');
+            const route = cells[1].textContent.trim();
+            const info = details[route] || { ship: 'N/A', company: 'N/A', fare: 'N/A', seats: 'N/A' };
+            document.getElementById('modal-body').innerHTML = `
+                <p><strong>Route:</strong> ${route}</p>
+                <p><strong>Days:</strong> ${cells[0].textContent}</p>
+                <p><strong>Departure:</strong> ${cells[2].textContent}</p>
+                <p><strong>Arrival:</strong> ${cells[3].textContent}</p>
+                <p><strong>Status:</strong> ${cells[4].textContent.trim()}</p>
+                <p><strong>Ship:</strong> ${info.ship}</p>
+                <p><strong>Company:</strong> ${info.company}</p>
+                <p><strong>Fare:</strong> ${info.fare}</p>
+                <p><strong>Available Seats:</strong> ${info.seats}</p>
+            `;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'modal') document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Management - SeaTicket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-bg"></div>
+        <div class="booking-card">
+            <div class="bk-topbar">
+                <a href="{{ url_for('home') }}" class="bk-back">← Back</a>
+                <a href="{{ url_for('logout') }}" class="bk-logout">Logout →</a>
+            </div>
+            <h2>BOOKING MANAGEMENT</h2>
+
+            <div class="booking-item" onclick="toggleDropdown(this)">
+                <span><span class="bk-icon">🔍</span> View All Bookings</span>
+                <span class="bk-arrow">▼</span>
+            </div>
+            <div class="booking-dropdown">
+                <p>All current bookings will be listed here.</p>
+            </div>
+
+            <div class="booking-item" onclick="toggleDropdown(this)">
+                <span><span class="bk-icon">👤</span> Manual Booking (Walk-in Customer)</span>
+                <span class="bk-arrow">▼</span>
+            </div>
+            <div class="booking-dropdown">
+                <p>Enter walk-in customer details to create a booking manually.</p>
+            </div>
+
+            <div class="booking-item" onclick="toggleDropdown(this)">
+                <span><span class="bk-icon">📅</span> Cancel / Reschedule Tickets</span>
+                <span class="bk-arrow">▼</span>
+            </div>
+            <div class="booking-dropdown">
+                <p>Search for a ticket by ID to cancel or reschedule.</p>
+            </div>
+
+            <div class="booking-item" onclick="toggleDropdown(this)">
+                <span><span class="bk-icon">💰</span> Refund Processing</span>
+                <span class="bk-arrow">▼</span>
+            </div>
+            <div class="booking-dropdown">
+                <p>Process refunds for cancelled tickets here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown(el) {
+            const next = el.nextElementSibling;
+            const arrow = el.querySelector('.bk-arrow');
+            const isOpen = next.classList.contains('open');
+            // Close all
+            document.querySelectorAll('.booking-dropdown').forEach(d => d.classList.remove('open'));
+            document.querySelectorAll('.bk-arrow').forEach(a => a.style.transform = 'rotate(0deg)');
+            if (!isOpen) {
+                next.classList.add('open');
+                arrow.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>

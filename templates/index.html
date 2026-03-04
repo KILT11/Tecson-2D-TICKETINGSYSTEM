@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeaTicket - Ferry Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">HOME</a></li>
+            <li><a href="#">ABOUT</a></li>
+            <li><a href="#" class="pill">SHIPPING COMPANIES ↓</a></li>
+            <li><a href="{{ url_for('schedule') }}" class="pill">SCHEDULE</a></li>
+            <li><a href="{{ url_for('booking') }}" class="pill-muted">BOOK NOW</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <img src="{{ url_for('static', filename='sewol.png') }}" alt="Ferry at sea">
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="partners">
+        <h2>SHIPPING COMPANY PARTNERS</h2>
+        <div class="partners-grid">
+            <div class="partner-card"><img src="{{ url_for('static', filename='supercat.png') }}" alt="SuperCat"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='seacat.png') }}" alt="Seacat"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='starlight.png') }}" alt="Starlite Ferries"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='transAsia.png') }}" alt="Trans-Asia"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='jomalia.png') }}" alt="Jomalia Shipping"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='supershuttle.png') }}" alt="Super Shuttle Ferry"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='cokaliong.png') }}" alt="Cokaliong"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='ksli.png') }}" alt="KSLi"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='montenegro.png') }}" alt="montenegro"></div>
+            <div class="partner-card"><img src="{{ url_for('static', filename='evaristo.png') }}" alt="Evaristo and Sons"></div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 SeaTicket. All rights reserved.
+    </footer>
+
+</body>
+</html>

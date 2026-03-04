@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SeaTicket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IBM+Plex+Serif:wght@400;600&family=Inria+Sans:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-bg"></div>
+        <div class="auth-card auth-card-tall">
+            <h2>SIGN UP</h2>
+
+            <div class="auth-field">
+                <label>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Full Name:
+                </label>
+                <input type="text" id="fullname" autocomplete="name">
+            </div>
+
+            <div class="auth-field">
+                <label>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    Email:
+                </label>
+                <input type="email" id="email" autocomplete="email">
+            </div>
+
+            <div class="auth-field">
+                <label>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Contact Number:
+                </label>
+                <input type="tel" id="contact" autocomplete="tel">
+            </div>
+
+            <div class="auth-field">
+                <label>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    Birthdate:
+                </label>
+                <input type="date" id="birthdate">
+            </div>
+
+            <div class="auth-field">
+                <label>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Password:
+                </label>
+                <input type="password" id="password">
+            </div>
+
+            <div class="auth-field">
+                <label>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Confirm Password:
+                </label>
+                <input type="password" id="confirm">
+            </div>
+
+            <div class="auth-buttons" style="margin-top:16px;">
+                <button class="btn-exit" onclick="window.location.href='/login'">BACK</button>
+                <button class="btn-login" onclick="doSignup()">SIGN UP</button>
+            </div>
+
+            <p class="auth-bottom">Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </div>
+
+    <script>
+        function doSignup() {
+            const fields = ['fullname','email','contact','birthdate','password','confirm'];
+            for (const f of fields) {
+                if (!document.getElementById(f).value.trim()) {
+                    alert('Please fill in all fields.'); return;
+                }
+            }
+            if (document.getElementById('password').value !== document.getElementById('confirm').value) {
+                alert('Passwords do not match.'); return;
+            }
+            fetch('/signup', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    fullname: document.getElementById('fullname').value,
+                    email: document.getElementById('email').value,
+                    contact: document.getElementById('contact').value,
+                    birthdate: document.getElementById('birthdate').value,
+                    password: document.getElementById('password').value,
+                })
+            }).then(r => r.json()).then(data => {
+                if (data.success) window.location.href = data.redirect || '/booking';
+                else alert(data.message || 'Sign up failed.');
+            }).catch(() => { window.location.href = '/booking'; });
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Enter') doSignup(); });
+    </script>
+</body>
+</html>
